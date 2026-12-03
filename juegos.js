@@ -41,8 +41,8 @@ const imagenes = [
   'images/c-sharp.png',
   'images/css-3.png',
   'images/html.png',
-  'images/java.png',
-  'images/php.png',
+  'images/nodejs.png',
+  'images/mongo.png',
   'images/science.png',
   'images/letter-c.png'
 ];
@@ -52,8 +52,8 @@ const puntajePorImagen = {
   'images/c-sharp.png': 35,  
   'images/css-3.png': 30,
   'images/html.png': 12,
-  'images/java.png': 15,
-  'images/php.png': 5,
+  'images/nodejs.png': 15,
+  'images/mongo.png': 5,
   'images/science.png': 25,
   'images/letter-c.png': 10
 };
