@@ -39,31 +39,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
      
-    form.addEventListener("submit", function (e) {
-    e.preventDefault(); // Evita redirección inmediata
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
 
-    const formData = new FormData(form);
+        const submitButton = form.querySelector('input[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.value = "Enviando...";
 
-    fetch(form.action, {
-      method: form.method,
-      body: formData,
-    })
-      .then((res) => {
-        if (res.ok) {
-          // Mostrar modal
-          modal.classList.remove("oculto");
+        try {
+            const res = await fetch(form.action, {
+                method: "POST",
+                headers: {
+                    Accept: "application/json"
+                },
+                body: new FormData(form)
+            });
 
-          // Ocultar a los 3 segundos
-          setTimeout(() => {
-            modal.classList.add("oculto");
-            form.reset(); // limpia el formulario
-          }, 3000);
-        } else {
-          alert("Hubo un error, por favor intente nuevamente.");
+            let data = null;
+            try {
+                data = await res.json();
+            } catch {
+                data = null;
+            }
+
+            if (!res.ok || (data && data.success === false)) {
+                throw new Error("El servicio de correo rechazó el mensaje.");
+            }
+
+            modal.classList.remove("oculto");
+
+            setTimeout(() => {
+                modal.classList.add("oculto");
+                form.reset();
+            }, 3000);
+        } catch (error) {
+            alert("No se pudo enviar el mensaje. Por favor, intentá nuevamente.");
+            console.error("Error al enviar el formulario:", error);
+        } finally {
+            submitButton.disabled = false;
+            submitButton.value = "Enviar";
         }
-      })
-      .catch(() => {
-        alert("Error de conexión, intente nuevamente.");
-      });
-  });
+    });
 });
