@@ -67,10 +67,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             modal.classList.remove("oculto");
+            form.reset();
 
             setTimeout(() => {
                 modal.classList.add("oculto");
-                form.reset();
             }, 3000);
         } catch (error) {
             alert("No se pudo enviar el mensaje. Por favor, intentá nuevamente.");
